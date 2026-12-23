@@ -20,9 +20,9 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 
 ## Not tested
 
-- Two devices, Wi-Fi, or the internet. Every network test was localhost.
+- Two devices over the internet. Automated network tests were all localhost. A person played two-player on a Mac and a phone over Wi-Fi on 23 December 2026 and reported that it worked; frame rate, phone model and how far they got were not recorded.
 - A real GPU, so the 60 fps goal is unproven. On Auto quality the game lowers its own settings if frames run slow.
-- A real phone: its frame rate, its heat, Safari on iPhone.
+- On a real phone: measured frame rate, heat, and which browsers work.
 - Safari, Firefox, and a physical gamepad.
 - Nobody has listened to the sound or music.
 - The sound-off run was not played as a full session. Every line of dialogue is subtitled and key sounds have captions.
