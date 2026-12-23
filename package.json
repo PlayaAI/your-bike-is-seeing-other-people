@@ -11,7 +11,7 @@
   "scripts": {
     "dev:server": "tsx watch server/main.ts --dev",
     "dev:client": "vite",
-    "build": "tsc --noEmit && vite build && esbuild server/main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/main.js",
+    "build": "tsc --noEmit && vite build && tsx tools/compress.ts && esbuild server/main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/main.js",
     "start": "node dist-server/main.js",
     "play": "npm run build && npm start",
     "typecheck": "tsc --noEmit",
