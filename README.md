@@ -1,0 +1,60 @@
+# Your Bike Is Seeing Other People
+
+You came to find yourself. Your bike already has. A two-player 3D adventure for desktop browsers, with the whole story playable solo.
+
+Standalone: own folder, own port (4517), own room codes, own save names. It touches no other project.
+
+## Play
+
+Needs Node 20 or newer (tested on 22).
+
+    npm install
+    npm run play        # builds, then serves http://localhost:4517
+
+After the first time, `npm start` is enough. Pick **Ride alone** or **Ride with a friend**.
+
+## Two devices, privately
+
+**Same Wi-Fi.** `npm start` prints a second address such as `http://192.168.1.20:4517`. Open that address on both computers, host on one, and type the five-letter code on the other. Allow Node through the firewall if asked.
+
+**Different homes.** Put both computers on the same private network with a tool such as Tailscale, then use the host computer's address on it, port 4517. Nothing becomes public.
+
+Do not forward the port on your router. There are no accounts: anyone who can reach the server and has the code can take the second seat until your friend does. After that, only your two browsers can return to those seats. A ride is kept for 6 hours. `PORT`, `HOST` and `YBISOP_SAVES` change the defaults.
+
+## Controls
+
+| Keyboard and mouse | Gamepad | |
+|---|---|---|
+| Q | Y | Become your bike, or your human |
+| Hold Q | Hold Y | Offer to trade places with your friend |
+| WASD or arrows | Left stick, triggers | Move, pedal, steer |
+| Mouse | Right stick | Look. Click the picture to capture the mouse |
+| Shift | Push further | Faster |
+| E / F | A / X | Do the thing on screen / the other thing |
+| Space | | Brake |
+| T | B | Foot down: ends a shared ride at any time |
+| L / B | LB / RB | Lamp / bell |
+| K | Left stick click | Lock or unlock your own bike |
+| X | D-pad down | Whistle for your bike |
+| G / O | D-pad up / View | Meet here / where now? |
+| V | | Off the record |
+| C | Right stick click | Camera height |
+| Y / N | A / B | Answer an offer |
+| Esc | Menu | Pause, settings, looks |
+
+At the bench, drag to brush, or hold E for the one-button version.
+
+## Tests
+
+    npm test                 # rules, whole-story runs, room server
+    npm run test:browser     # two Chromium clients with real key presses (run a build first)
+    npm run frametime high   # frame time on this machine
+    npm run shots            # retakes the five review screenshots
+
+The browser scripts need `npx playwright install chromium`, or `CHROME=/path/to/chrome`.
+
+See `docs/TEST_REPORT.md` for what was and was not tested, `docs/BURNER_CODE.md` for how the Burner AI drafts shaped the rules, and `CREDITS.md` for assets.
+
+## Layout
+
+`sim/` is the whole game with no graphics; the server and the solo page both run it. `client/` draws it. `server/main.ts` is the room server. `tools/` rebuilds the people from MakeHuman data.
