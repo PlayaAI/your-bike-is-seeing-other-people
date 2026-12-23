@@ -1,6 +1,6 @@
 # Your Bike Is Seeing Other People
 
-You came to find yourself. Your bike already has. A two-player 3D adventure for desktop browsers, with the whole story playable solo.
+You came to find yourself. Your bike already has. A two-player 3D adventure for computers, phones and tablets, in the browser, with the whole story playable solo.
 
 Standalone: own folder, own port (4517), own room codes, own save names. It touches no other project.
 
@@ -43,6 +43,8 @@ Health check: `GET /health`. Serve the page from an address ending in `/`.
 
 ## Controls
 
+**Phone or tablet:** left thumb moves, right thumb looks, and the buttons say what they do. Hold the phone sideways for the best view. The table below is for a keyboard or gamepad.
+
 | Keyboard and mouse | Gamepad | |
 |---|---|---|
 | Q | Y | Become your bike, or your human |
@@ -67,6 +69,7 @@ At the bench, drag to brush, or hold E for the one-button version.
 ## Tests
 
     npm test                 # rules, whole-story runs, room server
+    npm run test:phone       # an emulated phone and a computer on one ride, real multi-touch (run a build first)
     npm run test:browser     # two Chromium clients with real key presses (run a build first)
     npm run frametime high   # frame time on this machine
     npm run shots            # retakes the five review screenshots

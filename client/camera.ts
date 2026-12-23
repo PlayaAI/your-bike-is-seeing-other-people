@@ -35,6 +35,6 @@ export class Rig {
     let p = this.pos.clone(), l = this.look.clone(), f = this.fov, fade = 0; const T = this.tr; if (T) { T.t += dt; const k = clamp(T.t / T.d), e = k * k * (3 - 2 * k); if (T.k === 'blend') { p = T.from.p.clone().lerp(p, e); l = T.from.l.clone().lerp(l, e); f = lerp(T.from.fov, f, e); } else if (T.k === 'cut') { fade = 1 - Math.abs(k * 2 - 1); if (k < .5) { p = T.from.p; l = T.from.l; f = T.from.fov; } } else { // match cut: tighten on one reflector, open on the other
           const n = Math.abs(k * 2 - 1); if (k < .5) { p = T.from.p; const c = p.clone().lerp(T.from.l, .7); c.y -= .5 * (1 - n); l = c; f = lerp(20, T.from.fov, n); } else { const c = l.clone(); c.y -= .5 * (1 - n); l = c; f = lerp(20, f, n); } fade = (1 - n) ** 3 * .92; } if (k >= 1) this.tr = null; }
     if (this.shake > 0 && !this.reduced) { this.shake = Math.max(0, this.shake - dt * 2); p.y += Math.sin(st.clock * 47) * .012 * this.shake; }
-    this.cam.position.copy(p); this.cam.up.set(0, 1, 0); this.cam.lookAt(l); if (Math.abs(this.cam.fov - f) > .02) { this.cam.fov = f; this.cam.updateProjectionMatrix(); } stage.e.fx.fade = Math.max(fade, 0);
+    this.cam.position.copy(p); this.cam.up.set(0, 1, 0); this.cam.lookAt(l); if (this.cam.aspect < 1) f = 2 * Math.atan(Math.tan(f * Math.PI / 360) * Math.min(1.5, this.cam.aspect ** -.6)) * 180 / Math.PI; if (Math.abs(this.cam.fov - f) > .02) { this.cam.fov = f; this.cam.updateProjectionMatrix(); } stage.e.fx.fade = Math.max(fade, 0);
   }
 }

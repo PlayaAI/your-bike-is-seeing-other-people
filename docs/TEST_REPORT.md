@@ -9,6 +9,7 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 - **Dust**: after one storm the covered bike held 36% dust, the exposed one 96%. Badges appeared with about 90% of the bike still dusty. Holding one button reveals the badge in about a second.
 - **Two browsers over localhost** (`npm run test:browser`): host, join by code, ride apart and back together, all combinations, refuse and accept a trade, shared ride ended by a mid-ride switch, reload into the same seat, connection cut during brushing and restored, same surface, weather and Barbara on both screens, pause and controls menus. Repeated with 160 ms of added delay.
 
+- **A phone and a computer on one ride** (`npm run test:phone`): an emulated touch phone opens the invite link, pedals with one thumb while looking with the other, walks, runs, switches, offers and accepts trades, uses the tray and menu, brushes with a finger and uses quick service. Sideways and upright layouts are checked for overlaps and small buttons. This is Chromium pretending to be a phone, not a real one.
 - **One-file solo build**: loads and starts in a sandboxed frame with every network request blocked and no page storage. The start of the story was checked there and on the Deep Playa games site, not the whole of it.
 - **Hosting**: the two-browser test also passes behind a local proxy that strips `/games/bikes`. Wrong-code limits per player and rides surviving a restart are tested. **The Docker image itself has not been built**, because there was no Docker daemon; its production layout was run by hand as a non-root user.
 
@@ -21,6 +22,7 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 
 - Two devices, Wi-Fi, or the internet. Every network test was localhost.
 - A real GPU, so the 60 fps goal is unproven. On Auto quality the game lowers its own settings if frames run slow.
+- A real phone: its frame rate, its heat, Safari on iPhone.
 - Safari, Firefox, and a physical gamepad.
 - Nobody has listened to the sound or music.
 - The sound-off run was not played as a full session. Every line of dialogue is subtitled and key sounds have captions.
