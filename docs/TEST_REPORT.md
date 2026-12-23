@@ -9,6 +9,8 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 - **Dust**: after one storm the covered bike held 36% dust, the exposed one 96%. Badges appeared with about 90% of the bike still dusty. Holding one button reveals the badge in about a second.
 - **Two browsers over localhost** (`npm run test:browser`): host, join by code, ride apart and back together, all combinations, refuse and accept a trade, shared ride ended by a mid-ride switch, reload into the same seat, connection cut during brushing and restored, same surface, weather and Barbara on both screens, pause and controls menus. Repeated with 160 ms of added delay.
 
+- **One-file solo build**: loads and starts in a sandboxed frame with every network request blocked and no page storage. The start of the story was checked there, not the whole of it.
+
 ## Measured
 
 - Frame time with **no GPU** (software rendering): low 648 ms at 922x518, high 1,897 ms at 1280x720. This is not playable and says nothing about a real graphics card. Game logic alone took 0.6 ms a step.

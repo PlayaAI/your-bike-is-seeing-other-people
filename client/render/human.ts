@@ -14,8 +14,11 @@ export interface Look {
 export type Anim = 'idle' | 'talk' | 'wave' | 'hug' | 'dance' | 'sit' | 'brush' | 'crouch' | 'hold' | 'phone' | 'meditate' | 'shield' | 'present' | 'sleep' | 'carry';
 const cache = new Map<string, Promise<{ scene: THREE.Group; lods: Map<string, THREE.BufferAttribute[]>; tips: Record<string, number[]> }>>();
 let base = './models/'; export const setModelBase = (b: string) => { base = b; };
+/** the one-file build carries the bodies inside the page as gzipped base64, so it never touches the network */
+const packed = (globalThis as { YBISOP_MODELS?: Record<string, string> }).YBISOP_MODELS;
+const open = async (b: Body) => { const L = new GLTFLoader(); if (!packed) return L.loadAsync(`${base}${b}.glb`); const bin = Uint8Array.from(atob(packed[b]), (c) => c.charCodeAt(0)); const buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return L.parseAsync(buf, ''); };
 export function loadBody(b: Body) {
-  if (!cache.has(b)) cache.set(b, new GLTFLoader().loadAsync(`${base}${b}.glb`).then(async (g) => {
+  if (!cache.has(b)) cache.set(b, open(b).then(async (g) => {
     const lods = new Map<string, THREE.BufferAttribute[]>(); const js = g.parser.json; for (const m of js.meshes) { const l = m.primitives[0].extras?.lods; if (l) lods.set(m.name, await Promise.all(l.map((i: number) => g.parser.getDependency('accessor', i)))); }
     return { scene: g.scene as unknown as THREE.Group, lods, tips: js.scenes[0].extras.tips };
   })); return cache.get(b)!;

@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx tests/run.ts",
     "test:browser": "tsx tests/browser.ts",
+    "onefile": "npm run build && tsx tools/onefile.ts",
     "frametime": "tsx tests/frame.ts",
     "shots": "tsx tests/shots.ts"
   },

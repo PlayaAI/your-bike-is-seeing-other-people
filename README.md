@@ -13,6 +13,12 @@ Needs Node 20 or newer (tested on 22).
 
 After the first time, `npm start` is enough. Pick **Ride alone** or **Ride with a friend**.
 
+## One file, solo only
+
+    npm run onefile     # writes dist-onefile/index.html
+
+That single page holds the whole solo story and makes no network requests, so it runs inside a locked-down frame on a games site.
+
 ## Two devices, privately
 
 **Same Wi-Fi.** `npm start` prints a second address such as `http://192.168.1.20:4517`. Open that address on both computers, host on one, and type the five-letter code on the other. Allow Node through the firewall if asked.
