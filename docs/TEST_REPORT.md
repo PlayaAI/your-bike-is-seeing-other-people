@@ -9,7 +9,8 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 - **Dust**: after one storm the covered bike held 36% dust, the exposed one 96%. Badges appeared with about 90% of the bike still dusty. Holding one button reveals the badge in about a second.
 - **Two browsers over localhost** (`npm run test:browser`): host, join by code, ride apart and back together, all combinations, refuse and accept a trade, shared ride ended by a mid-ride switch, reload into the same seat, connection cut during brushing and restored, same surface, weather and Barbara on both screens, pause and controls menus. Repeated with 160 ms of added delay.
 
-- **One-file solo build**: loads and starts in a sandboxed frame with every network request blocked and no page storage. The start of the story was checked there, not the whole of it.
+- **One-file solo build**: loads and starts in a sandboxed frame with every network request blocked and no page storage. The start of the story was checked there and on the Deep Playa games site, not the whole of it.
+- **Hosting**: the two-browser test also passes behind a local proxy that strips `/games/bikes`. Wrong-code limits per player and rides surviving a restart are tested. **The Docker image itself has not been built**, because there was no Docker daemon; its production layout was run by hand as a non-root user.
 
 ## Measured
 
@@ -26,6 +27,7 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 
 ## Fixed because a test caught it
 
+- A ride was lost if the server stopped just as the last player left.
 - Hosting a ride crashed the draw loop before the first snapshot arrived.
 - One-button cleaning stopped short of revealing the badge.
 - A covered Kevin could not be uncovered by a solo player, which blocked the story.

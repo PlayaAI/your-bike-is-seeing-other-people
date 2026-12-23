@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-server
+dist-onefile
+.saves
+.git
+screenshots

@@ -27,7 +27,7 @@ class App {
   async boot() {
     this.ui.loading('Pumping up the tyres'); await Promise.all(['Knewave', 'Permanent Marker', 'Atkinson Hyperlegible'].map((f) => document.fonts.load(`20px "${f}"`).catch(() => null))); await new Promise((r) => setTimeout(r, 30));
     const s = this.ui.s; this.tier = (Q.get('q') as Tier) ?? (s.quality === 'auto' ? guess() : s.quality); this.stage = new Stage(canvas, this.tier); this.rig = new Rig(this.stage.e.cam); this.applySettings(s); addEventListener('resize', () => this.size()); this.size(); this.input.on = (a, d) => this.act(a, d); this.input.look = (x, y) => { if (this.mode === 'play' && !this.st.priv?.br && !this.paused) this.rig.turn(x, y); };
-    this.attract(); this.ui.canHost = 'YBISOP_MODELS' in globalThis ? false : await fetch('/health', { signal: AbortSignal.timeout(2500) }).then((r) => r.ok && r.headers.get('content-type')?.includes('json') ? r.json().then((j) => !!j.ok) : false).catch(() => false);
+    this.attract(); this.ui.canHost = 'YBISOP_MODELS' in globalThis ? false : await fetch(new URL('health', document.baseURI), { signal: AbortSignal.timeout(2500) }).then((r) => r.ok && r.headers.get('content-type')?.includes('json') ? r.json().then((j) => !!j.ok) : false).catch(() => false);
     const e = this.stage.e; for (const [id, b] of this.st.bodies) if (id === 'h0' || id === 'h1') void b; this.stage.update(this.st, .016, e.cam); await Promise.race([Promise.all([...this.stage.hs].filter(([k]) => k === 'h0' || k === 'juno').map(([, v]) => v.m.promise)), new Promise((r) => setTimeout(r, 20000))]); this.ui.loading(null); const room = Q.get('ride'); if (room && this.ui.canHost && /^[a-z]{5}$/i.test(room)) this.join(room.toUpperCase()); else this.ui.title(); this.last = performance.now(); if (!this.manual) requestAnimationFrame((t) => this.frame(t));
   }
   size() { this.stage.e.resize(innerWidth, innerHeight); }
@@ -38,7 +38,8 @@ class App {
   private begin() { this.snd.start(); this.st = new State(); this.ended = false; this.cine = 0; this.cur = null; this.lost = false; this.paused = false; this.rig.first = true; if (this.stage.finale) { this.stage.e.scene.remove(this.stage.finale); this.stage.finale = null; } this.stage.fx.clearTracks(); this.stage.softT = 0; }
   private hello() { return { name: this.ui.name, look: this.ui.picked ? this.ui.look : null }; }
   solo(resume: boolean) { this.begin(); this.link = new Local(this.hello(), (m) => this.msg(m), resume, Q.has('seed') ? Number(Q.get('seed')) : undefined); this.play(); }
-  private ws() { return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`; }
+  /** next to the page, wherever the page is served from */
+  private ws() { const u = new URL('ws', document.baseURI); u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:'; u.search = u.hash = ''; return u.href; }
   host() { this.begin(); this.link = new Remote(this.ws(), { ...this.hello(), create: true }, (m) => this.msg(m), (s, w) => this.net(s, w)); this.mode = 'lobby'; }
   join(c: string) { this.begin(); this.link = new Remote(this.ws(), { ...this.hello(), room: c, token: store.get('seat:' + c) ?? undefined }, (m) => this.msg(m), (s, w) => this.net(s, w)); this.mode = 'lobby'; }
   invite() { return `${location.origin}${location.pathname}?ride=${this.st.room}`; }

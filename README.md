@@ -27,6 +27,20 @@ That single page holds the whole solo story and makes no network requests, so it
 
 Do not forward the port on your router. There are no accounts: anyone who can reach the server and has the code can take the second seat until your friend does. After that, only your two browsers can return to those seats. A ride is kept for 6 hours. `PORT`, `HOST` and `YBISOP_SAVES` change the defaults.
 
+## Hosting
+
+The `Dockerfile` builds the page and the room server into one image: port 4517, non-root, writes only to `/data`. It works under any path, because the page finds its server relative to its own address.
+
+| Setting | Default | |
+|---|---|---|
+| `PORT`, `HOST` | 4517, 0.0.0.0 | Where it listens |
+| `YBISOP_SAVES` | `/data` in the image | Saved rides, kept 6 hours |
+| `TRUST_PROXY` | 1 in the image | Count tries by the last `X-Forwarded-For` address. Set it only behind your own proxy |
+| `BASE_PATH` | empty | Only if the proxy forwards the path prefix instead of stripping it |
+| `MAX_RIDES` | 60 | Rides running at once |
+
+Health check: `GET /health`. Serve the page from an address ending in `/`.
+
 ## Controls
 
 | Keyboard and mouse | Gamepad | |
