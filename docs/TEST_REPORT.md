@@ -11,7 +11,7 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 
 - **A phone and a computer on one ride** (`npm run test:phone`): an emulated touch phone opens the invite link, pedals with one thumb while looking with the other, walks, runs, switches, offers and accepts trades, uses the tray and menu, brushes with a finger and uses quick service. Sideways and upright layouts are checked for overlaps and small buttons. This is Chromium pretending to be a phone, not a real one.
 - **One-file solo build**: loads and starts in a sandboxed frame with every network request blocked and no page storage. The start of the story was checked there and on the Deep Playa games site, not the whole of it.
-- **Hosting**: the two-browser test also passes behind a local proxy that strips `/games/bikes`. Wrong-code limits per player and rides surviving a restart are tested. **The Docker image itself has not been built**, because there was no Docker daemon; its production layout was run by hand as a non-root user.
+- **Hosting**: the two-browser test also passes behind a local proxy that strips a path prefix. Wrong-code limits per player and rides surviving a restart are tested. **The Docker image itself has not been built**, because there was no Docker daemon; its production layout was run by hand as a non-root user.
 
 ## Measured
 
@@ -20,7 +20,7 @@ Everything below ran on one Linux cloud machine: 4 Xeon cores, no graphics card,
 
 ## Not tested
 
-- Two devices over the internet. Automated network tests were all localhost. A person played two-player on a Mac and a phone over Wi-Fi on 23 December 2026 and reported that it worked; frame rate, phone model and how far they got were not recorded.
+- Two real devices over the internet. The hosted game was checked with two emulated players (a computer and a phone) from one cloud machine: they joined by invite link and saw the same ride at about 135 ms. A person played two-player on a Mac and a phone over Wi-Fi on 23 December 2026 and reported that it worked; frame rate, phone model and how far they got were not recorded.
 - A real GPU, so the 60 fps goal is unproven. On Auto quality the game lowers its own settings if frames run slow.
 - On a real phone: measured frame rate, heat, and which browsers work.
 - Safari, Firefox, and a physical gamepad.

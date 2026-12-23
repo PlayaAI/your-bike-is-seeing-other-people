@@ -2,6 +2,8 @@
 
 You came to find yourself. Your bike already has. A two-player 3D adventure for computers, phones and tablets, in the browser, with the whole story playable solo.
 
+**Play now:** [with a friend](https://deep.playa-ai.org/games/your-bike-affair/) or [solo](https://deep.playa-ai.org/games/g/your-bike-is-seeing-other-people).
+
 **Based on the Burner Intelligence Constitution.** Consent, real choices, gifts, and leaving people more able than they came shaped how the game plays. [How it follows the document](docs/BURNER_CODE.md). The Constitution (also titled the Burner AI Constitution) is a draft that has not been adopted, and nobody behind it has endorsed this game.
 
 Standalone: own folder, own port (4517), own room codes, own save names. It touches no other project.
