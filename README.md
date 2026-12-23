@@ -64,3 +64,7 @@ See `docs/TEST_REPORT.md` for what was and was not tested, `docs/BURNER_CODE.md`
 ## Layout
 
 `sim/` is the whole game with no graphics; the server and the solo page both run it. `client/` draws it. `server/main.ts` is the room server. `tools/` rebuilds the people from MakeHuman data.
+
+## Licence
+
+MIT, see `LICENSE`. Fonts, libraries and the human base mesh keep their own licences, listed in `CREDITS.md` with copies in `docs/licenses/`.
