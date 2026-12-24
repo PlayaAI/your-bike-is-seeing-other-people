@@ -45,6 +45,10 @@ The `Dockerfile` builds the page and the room server into one image: port 4517, 
 
 Health check: `GET /health`. Serve the page from an address ending in `/`.
 
+## Publishing
+
+A push or merge to `main` goes live at https://deep.playa-ai.org/games/your-bike-affair/ by itself. GitHub runs the tests, then moves the `live` branch, and the server fetches that. It waits while anyone is riding, and goes back to the last version if the new one is unwell. Work on a branch and open a pull request for anything that should not be public yet. To undo, revert on `main`. `/health` says which commit is running.
+
 ## Controls
 
 **Phone or tablet:** left thumb moves, right thumb looks, and the buttons say what they do. Hold the phone sideways for the best view. The table below is for a keyboard or gamepad.

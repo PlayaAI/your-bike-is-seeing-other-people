@@ -1,0 +1,74 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  rules-and-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+  browser:
+    name: Browser (${{ matrix.test }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { test: ["test:browser", "test:phone"] }   # one each: these machines have no graphics card
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run ${{ matrix.test }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: "screenshots-${{ strategy.job-index }}", path: screenshots/tests }
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --build-arg COMMIT=ci -t your-bike:ci .
+      - run: |
+          docker run -d --name game --read-only --tmpfs /tmp --cap-drop ALL -v saves:/data -p 4517:4517 your-bike:ci
+          for i in $(seq 20); do curl -fs localhost:4517/health && exit 0; sleep 1; done
+          docker logs game; exit 1
+
+  # Merged and tested, so it goes live: this moves the `live` branch, and the server fetches it within a minute, once nobody is riding.
+  # Only a push to main gets here, never a pull request. No key to the server is kept here.
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [rules-and-server, browser, container]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    env: { GH_TOKEN: "${{ github.token }}", HEALTH: "https://deep.playa-ai.org/games/your-bike-affair/health" }
+    steps:
+      - name: Move the live branch here
+        id: move
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/compare/live...$GITHUB_SHA" -q .status)
+          if [ "$state" = behind ]; then echo "Something newer is already live."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/live" -f sha="$GITHUB_SHA" -F force=false -q .object.sha
+      - name: Wait until the server runs it
+        if: steps.move.outputs.skip != '1'
+        run: |
+          for i in $(seq 96); do
+            now=$(curl -fsS -m 5 "$HEALTH" || true)
+            case "$now" in *"\"commit\":\"${GITHUB_SHA:0:12}\""*) echo "Live: $now"; exit 0;; esac
+            sleep 5
+          done
+          riding=$(sed -nE 's/.*"live":([0-9]+).*/\1/p' <<< "$now")
+          if [ "${riding:-0}" -gt 0 ]; then echo "::notice::Not live yet: someone is riding. The server publishes it by itself when they finish."; exit 0; fi
+          echo "::error::The server is not running this version after 8 minutes. It keeps the last one that worked. Its publish.log says why."
+          exit 1
